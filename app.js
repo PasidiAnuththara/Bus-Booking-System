@@ -63,4 +63,17 @@ document.getElementById("bookingForm").addEventListener("submit", async function
         ]
     };
 
-})
+    const res = await fetch(`${API_BASE}/BusBooking/PostBusBooking`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyData)
+    });
+
+    const result = await res.json();
+
+    if (result.result === false) {
+        showAlert("danger", result.message || "your booking is canceled.");
+    } else {
+        showAlert("success", result.message || "Your booking is succesfully!");
+    }
+});
