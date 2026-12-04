@@ -42,4 +42,6 @@ async function selectBus(scheduleId) {
   const res=await fetch(`${API_BASE}/BusBooking/getBookedSeats?scheduleId=${scheduleId}`);
   const bookedData=await res.json();
   const getBookedSeats=Array.isArray(bookedData) ? bookedData : (bookedData.data || []);
+
+  showAlert("info", `Schedule #${scheduleId} selected. Booked seats: ${bookedSeats.join(", ") || "no"}`);
 }
