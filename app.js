@@ -14,4 +14,6 @@ document.getElementById("searchForm").addEventListener("submit", async function 
     const url = `${API_BASE}/BusBooking/searchBus?fromLocation=${from}&toLocation=${to}&travelDate=${date}`;
     const res = await fetch(url);
     const data = await res.json();
+
+    const buses=Array.isArray(data)?data:(data.data || []);
 })
