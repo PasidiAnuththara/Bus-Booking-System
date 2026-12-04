@@ -36,12 +36,31 @@ document.getElementById("searchForm").addEventListener("submit", async function 
 });
 
 async function selectBus(scheduleId) {
-  document.getElementById("scheduleId").value = scheduleId;
-  document.getElementById("bookingForm").classList.remove("d-none");
+    document.getElementById("scheduleId").value = scheduleId;
+    document.getElementById("bookingForm").classList.remove("d-none");
 
-  const res=await fetch(`${API_BASE}/BusBooking/getBookedSeats?scheduleId=${scheduleId}`);
-  const bookedData=await res.json();
-  const getBookedSeats=Array.isArray(bookedData) ? bookedData : (bookedData.data || []);
+    const res = await fetch(`${API_BASE}/BusBooking/getBookedSeats?scheduleId=${scheduleId}`);
+    const bookedData = await res.json();
+    const getBookedSeats = Array.isArray(bookedData) ? bookedData : (bookedData.data || []);
 
-  showAlert("info", `Schedule #${scheduleId} selected. Booked seats: ${bookedSeats.join(", ") || "no"}`);
+    showAlert("info", `Schedule #${scheduleId} selected. Booked seats: ${bookedSeats.join(", ") || "no"}`);
 }
+
+document.getElementById("bookingForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const bodyData = {
+        custId: Number(document.getElementById("custId").value),
+        bookingDate: new Date().toISOString(),
+        scheduleId: Number(document.getElementById("scheduleId").value),
+        busBookingPassengers: [
+            {
+                passengerName: document.getElementById("passengerName").value,
+                age: Number(document.getElementById("age").value),
+                gender: document.getElementById("gender").value,
+                seatNo: Number(document.getElementById("seatNo").value)
+            }
+        ]
+    };
+
+})
