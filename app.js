@@ -15,6 +15,29 @@ document.getElementById("searchForm").addEventListener("submit", async function 
     const res = await fetch(url);
     const data = await res.json();
 
-    const buses=Array.isArray(data)?data:(data.data || []);
-    const list=document.getElementById("busList");
-})
+    const buses = Array.isArray(data) ? data : (data.data || []);
+    const list = document.getElementById("busList");
+
+    if (buses.length === 0) {
+        list.innerHTML = `<p>Buses not found.</p>`;
+        return;
+    }
+
+    list.innerHTML = buses.map(function (bus) {
+        const id = bus.scheduleId ?? bus.id;
+        return `
+      <div class="card p-3 mb-2">
+        <h5>${bus.busName || "Bus"}</h5>
+        <p>Price: ${bus.price ?? "-"} | Seats: ${bus.availableSeats ?? "-"}/${bus.totalSeats ?? "-"}</p>
+        <button class="btn btn-primary btn-sm" onclick="selectBus(${id})">Select</button>
+      </div>
+    `;
+    }).join("");
+});
+
+async function selectBus(scheduleId) {
+  document.getElementById("scheduleId").value = scheduleId;
+  document.getElementById("bookingForm").classList.remove("d-none");
+
+  
+}
