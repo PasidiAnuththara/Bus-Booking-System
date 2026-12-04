@@ -16,4 +16,5 @@ document.getElementById("searchForm").addEventListener("submit", async function 
     const data = await res.json();
 
     const buses=Array.isArray(data)?data:(data.data || []);
+    const list=document.getElementById("busList");
 })
