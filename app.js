@@ -7,5 +7,7 @@ function showAlert(type,msg) {
 document.getElementById("searchForm").addEventListener("submit",async function (e){
     e.preventDefault();
 
-    
+    const from=document.getElementById("fromLocation").value ;
+    const to=document.getElementById("toLocation").value ;
+    const date=document.getElementById("travelDate").value ;
 })
