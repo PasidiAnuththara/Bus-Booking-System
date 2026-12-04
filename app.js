@@ -39,5 +39,7 @@ async function selectBus(scheduleId) {
   document.getElementById("scheduleId").value = scheduleId;
   document.getElementById("bookingForm").classList.remove("d-none");
 
-  
+  const res=await fetch(`${API_BASE}/BusBooking/getBookedSeats?scheduleId=${scheduleId}`);
+  const bookedData=await res.json();
+  const getBookedSeats=Array.isArray(bookedData) ? bookedData : (bookedData.data || []);
 }
